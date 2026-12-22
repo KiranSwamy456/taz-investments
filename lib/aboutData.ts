@@ -37,7 +37,7 @@ export const TEAM = [
     role: "Managing Partner",
     location: "Saudi Arabia · Turkey · Japan",
     image: "/waleed_ahmed.jpg",
-    bio: "An Oxford University graduate with a career that spans partnership in the Riyadh Metro Development project and a senior role in Virgin Telecommunication. He has built businesses and relationships in some of the region's most strategically important environments — developing the business acumen and customer-trust-first approach that defines TIC's relationship with founders across Jordan, Turkey, and Egypt. His experience with large-scale infrastructure projects gives TIC a unique perspective on how governments, institutions, and investors interact in complex markets.",
+    bio: "An Oxford University graduate with a career that spans partnership in the Riyadh Metro Development project and a senior role in Virgin Telecommunication. He has built businesses and relationships in some of the region's most strategically important environments — developing the business acumen and customer-trust-first approach that defines TIDC's (Taz Investments Development Company) relationship with founders across Jordan, Turkey, and Egypt. His experience with large-scale infrastructure projects gives TIDC a unique perspective on how governments, institutions, and investors interact in complex markets.",
   },
   {
     id: "rahul",
@@ -45,7 +45,7 @@ export const TEAM = [
     role: "Managing Partner",
     location: "Hyderabad, India",
     image: "/rahul_bhardwaj.jpg",
-    bio: "An alumnus of London Business School with a career built at the intersection of early-stage entrepreneurship and business incubation. He has worked extensively with founders in technology and innovation — advising on development, structuring business models, and building the strategic growth frameworks that turn a promising idea into a fundable company. His ability to envision the future of business and make decisive strategic calls from that vision is a defining characteristic of how TIC evaluates opportunity and structures its support for portfolio companies.",
+    bio: "An alumnus of London Business School with a career built at the intersection of early-stage entrepreneurship and business incubation. He has worked extensively with founders in technology and innovation — advising on development, structuring business models, and building the strategic growth frameworks that turn a promising idea into a fundable company. His ability to envision the future of business and make decisive strategic calls from that vision is a defining characteristic of how TIDC evaluates opportunity and structures its support for portfolio companies.",
   },
   {
     id: "stephanos",
@@ -61,12 +61,12 @@ export const TEAM = [
     role: "Manager Operations and Chairman office",
     location: "Saudi Arabia",
     image: "/Ramadan_Ibrahim.jpg",
-    bio: "More than two decades in International Trade as a Purchasing Manager — a career that began in trade and expanded into start-ups, construction, and the energy sector. He is known for strategic planning and for an exceptional ability to read future trade trends and make tactical decisions that generate optimum value. That talent for spotting opportunity before the market prices it in — and acting on it with precision — is exactly the kind of instinct TIC brings to its investment process. He is the firm's anchor for institutional and industrial relationships.",
+    bio: "More than two decades in International Trade as a Purchasing Manager — a career that began in trade and expanded into start-ups, construction, and the energy sector. He is known for strategic planning and for an exceptional ability to read future trade trends and make tactical decisions that generate optimum value. That talent for spotting opportunity before the market prices it in — and acting on it with precision — is exactly the kind of instinct TIDC brings to its investment process. He is the firm's anchor for institutional and industrial relationships.",
   },
 ] as const;
 
 export const BY_THE_NUMBERS = [
-  { value: "17", label: "Portfolio companies" },
+  { value: "14", label: "Portfolio companies" },
   { value: "6", label: "Countries with active operations" },
   { value: "10+", label: "Sectors backed" },
   { value: "$50K – $2M", label: "Ticket size range" },

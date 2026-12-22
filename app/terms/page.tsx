@@ -4,17 +4,17 @@ import { PageHero } from "@/components/sections/PageHero";
 
 export const metadata: Metadata = {
   title: "Terms of Use — Taz Investments",
-  description: "Terms governing use of the Taz Investment Company website.",
+  description: "Terms governing use of the Taz Investments Development Company website.",
 };
 
 const SECTIONS = [
   {
     title: "Acceptance of terms",
-    body: "By accessing or using the Taz Investment Company website, you agree to these Terms of Use. If you do not agree, please do not use the site.",
+    body: "By accessing or using the Taz Investments Development Company website, you agree to these Terms of Use. If you do not agree, please do not use the site.",
   },
   {
     title: "Informational purpose only",
-    body: "Content on this site is for general information about TIC, our thesis, and our portfolio. Nothing here constitutes investment advice, an offer to sell, or a solicitation to buy securities. Any investment opportunity is made only through appropriate legal documentation and to qualified parties where permitted by law.",
+    body: "Content on this site is for general information about TIDC (Taz Investments Development Company), our thesis, and our portfolio. Nothing here constitutes investment advice, an offer to sell, or a solicitation to buy securities. Any investment opportunity is made only through appropriate legal documentation and to qualified parties where permitted by law.",
   },
   {
     title: "No warranties",
@@ -22,7 +22,7 @@ const SECTIONS = [
   },
   {
     title: "Intellectual property",
-    body: "All trademarks, logos, text, and design elements on this site are owned by TIC or used with permission. You may not copy, modify, or distribute site content without our prior written consent, except for personal, non-commercial viewing.",
+    body: "All trademarks, logos, text, and design elements on this site are owned by TIDC or used with permission. You may not copy, modify, or distribute site content without our prior written consent, except for personal, non-commercial viewing.",
   },
   {
     title: "User submissions",
@@ -34,11 +34,11 @@ const SECTIONS = [
   },
   {
     title: "Limitation of liability",
-    body: "To the fullest extent permitted by law, TIC and its partners are not liable for any indirect, incidental, or consequential damages arising from your use of the site or reliance on its content.",
+    body: "To the fullest extent permitted by law, TIDC and its partners are not liable for any indirect, incidental, or consequential damages arising from your use of the site or reliance on its content.",
   },
   {
     title: "Governing law",
-    body: "These terms are governed by the laws applicable to Taz Investment Company’s principal place of business, without regard to conflict-of-law principles. Disputes will be resolved in the appropriate courts of that jurisdiction.",
+    body: "These terms are governed by the laws applicable to Taz Investments Development Company’s principal place of business, without regard to conflict-of-law principles. Disputes will be resolved in the appropriate courts of that jurisdiction.",
   },
   {
     title: "Changes",

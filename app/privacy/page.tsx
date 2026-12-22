@@ -4,13 +4,13 @@ import { PageHero } from "@/components/sections/PageHero";
 
 export const metadata: Metadata = {
   title: "Privacy Policy — Taz Investments",
-  description: "How Taz Investment Company collects, uses, and protects information.",
+  description: "How Taz Investments Development Company collects, uses, and protects information.",
 };
 
 const SECTIONS = [
   {
     title: "Who we are",
-    body: "Taz Investment Company (“TIC”, “we”, “us”) is a venture capital firm. This Privacy Policy explains how we handle personal information when you visit our website, contact us, or submit materials related to fundraising or partnership discussions.",
+    body: "Taz Investments Development Company (“TIDC”, “we”, “us”) is a venture capital firm. This Privacy Policy explains how we handle personal information when you visit our website, contact us, or submit materials related to fundraising or partnership discussions.",
   },
   {
     title: "Information we collect",

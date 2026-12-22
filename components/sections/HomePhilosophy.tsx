@@ -36,7 +36,7 @@ const CRITERIA = [
 ] as const;
 
 const STATS = [
-  { value: "17", label: "Portfolio companies" },
+  { value: "14", label: "Portfolio companies" },
   { value: "10+", label: "Sectors backed" },
   { value: "20+", label: "Countries in portfolio network" },
 ] as const;

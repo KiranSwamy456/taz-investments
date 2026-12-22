@@ -24,7 +24,7 @@ export function AboutContent() {
 
           <div className="mt-10 space-y-8 text-lg leading-relaxed text-muted-foreground md:mt-12 md:text-xl">
             <p>
-              Taz Investment Company — was founded on a conviction that most people in venture capital were
+              TIDC (Taz Investments Development Company) was founded on a conviction that most people in venture capital were
               slow to reach: the most important companies of the next decade will be built in Saudi Arabia and
               the broader MENA region. Not despite the challenges of building here. Because of them.
             </p>

@@ -4,7 +4,6 @@ const LOGO_ROWS = [
     { name: "Orbii.AI", className: "text-xl font-mono tracking-widest uppercase" },
     { name: "GreenForest Solutions", className: "text-xl font-display font-medium" },
     { name: "Maharat", className: "text-xl font-bold" },
-    { name: "Manga Productions", className: "text-xl font-serif italic" },
     { name: "HashMyBag", className: "text-xl font-sans font-medium" },
   ],
   [
@@ -19,7 +18,6 @@ const LOGO_ROWS = [
     { name: "FASHIONISTAZ", className: "text-xl font-sans font-bold uppercase tracking-wide" },
     { name: "Indoor Farming", className: "text-xl font-serif" },
     { name: "Blockchain", className: "text-xl font-mono tracking-widest" },
-    { name: "The Useless Company", className: "text-xl font-display italic" },
   ],
 ] as const;
 

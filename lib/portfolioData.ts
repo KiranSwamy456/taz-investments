@@ -28,7 +28,7 @@ export const PORTFOLIO_COMPANIES: PortfolioCompany[] = [
       {
         label: "Backers",
         value:
-          "DAR Ventures · The Garage (KSA) · WAED by Aramco · Antler · Misk Foundation · TIC · IMAD Ventures · OQAL · Roshn Group",
+          "DAR Ventures · The Garage (KSA) · WAED by Aramco · Antler · Misk Foundation · TIDC (Taz Investments Development Company) · IMAD Ventures · OQAL · Roshn Group",
       },
       {
         label: "Awards",

@@ -126,7 +126,7 @@ export function ThesisContent() {
         <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
           Vision 2030 isn&apos;t a policy document — it&apos;s a generational invitation. An invitation for
           founders to solve problems that matter at scale, and to build companies that don&apos;t just generate
-          returns but reshape entire industries. We started TIC because we believe the most consequential
+          returns but reshape entire industries. We started TIDC (Taz Investments Development Company) because we believe the most consequential
           investments of this decade won&apos;t be made in Silicon Valley. They&apos;ll be made here.
         </p>
         <p className="mt-6 text-lg leading-relaxed text-muted-foreground">

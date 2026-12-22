@@ -192,7 +192,7 @@ export function Hero() {
                 We don&apos;t wait for proof. We are the proof.
               </p>
               <p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-lg">
-                TIC backs the founders reshaping Saudi Arabia and the MENA
+                TIDC (Taz Investments Development Company) backs the founders reshaping Saudi Arabia and the MENA
                 region — early, with conviction, and with far more than a
                 cheque.
               </p>

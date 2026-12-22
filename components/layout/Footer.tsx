@@ -84,7 +84,7 @@ export function Footer() {
       </div>
 
       <p className="mx-auto mt-16 max-w-7xl text-center text-xs text-muted-foreground md:mt-20">
-        © 2026 Taz Investment Company. All rights reserved.
+        © 2026 Taz Investments Development Company. All rights reserved.
       </p>
     </footer>
   );

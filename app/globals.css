@@ -273,3 +273,12 @@ main section[data-hero] .text-muted-foreground {
   background-clip: unset !important;
   -webkit-background-clip: unset !important;
 }
+
+@keyframes stat-scan {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(26rem);
+  }
+}

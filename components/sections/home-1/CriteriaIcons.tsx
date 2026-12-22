@@ -238,7 +238,8 @@ function TicketIcon({ className }: IconProps) {
         y2="50"
         stroke={MUTED}
         strokeWidth="1.5"
-        animate={{ opacity: [0.3, 1, 0.3], x2: [48, 58, 48] }}
+        animate={{ opacity: [0.3, 1, 0.3], scaleX: [0.62, 1, 0.62] }}
+        style={{ transformBox: "fill-box", transformOrigin: "left center" }}
         transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
       />
       <motion.line
@@ -248,7 +249,8 @@ function TicketIcon({ className }: IconProps) {
         y2="70"
         stroke={MUTED}
         strokeWidth="1.5"
-        animate={{ opacity: [0.3, 1, 0.3], x2: [56, 72, 56] }}
+        animate={{ opacity: [0.3, 1, 0.3], scaleX: [0.6, 1, 0.6] }}
+        style={{ transformBox: "fill-box", transformOrigin: "left center" }}
         transition={{
           duration: 2.2,
           delay: 0.3,
@@ -375,11 +377,13 @@ function AskIcon({ className }: IconProps) {
           <motion.line
             x1="56"
             y1={y + 5}
+            x2="80"
             y2={y + 5}
             stroke={MUTED}
             strokeWidth="1.5"
+            style={{ transformBox: "fill-box", transformOrigin: "left center" }}
             animate={{
-              x2: [62, 80, 62],
+              scaleX: [0.25, 1, 0.25],
               opacity: [0.35, 1, 0.35],
             }}
             transition={{
@@ -405,6 +409,11 @@ const ICONS = {
 } as const;
 
 export type CriteriaIconKey = keyof typeof ICONS;
+
+export function CriteriaGlyph({ type, className }: { type: CriteriaIconKey; className?: string }) {
+  const Icon = ICONS[type];
+  return <Icon className={className} />;
+}
 
 const BACKDROPS: Record<CriteriaIconKey, string> = {
   market:

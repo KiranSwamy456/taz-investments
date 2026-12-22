@@ -6,7 +6,7 @@ import { AboutContent } from "@/components/sections/AboutContent";
 export const metadata: Metadata = {
   title: "Firm — Taz Investments",
   description:
-    "TIC is a venture capital firm anchored in Saudi Arabia and the MENA region. We back founders building category-defining companies — early, with conviction, and with more than a cheque.",
+    "TIDC (Taz Investments Development Company) is a venture capital firm anchored in Saudi Arabia and the MENA region. We back founders building category-defining companies — early, with conviction, and with more than a cheque.",
 };
 
 export default function AboutPage() {
@@ -15,7 +15,7 @@ export default function AboutPage() {
       <PageHero
         label="Firm"
         title="We were here before it was obvious."
-        description="TIC is a venture capital firm anchored in Saudi Arabia and the MENA region. We back founders building category-defining companies — early, with conviction, and with more than a cheque."
+        description="TIDC (Taz Investments Development Company) is a venture capital firm anchored in Saudi Arabia and the MENA region. We back founders building category-defining companies — early, with conviction, and with more than a cheque."
         primaryCta={{ label: "Apply", href: "/thesis" }}
         secondaryCta={{ label: "Our Portfolio", href: "/portfolio" }}
       />

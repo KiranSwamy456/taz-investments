@@ -86,7 +86,7 @@ export async function POST(request: Request) {
   const safeName = name.replace(/[<>"]/g, "").trim() || "Applicant";
 
   const { error } = await resend.emails.send({
-    from: `TIC Raise Form <${fromEmail}>`,
+    from: `TIDC Raise Form <${fromEmail}>`,
     to: [toEmail],
     replyTo: [`${safeName} <${email}>`],
     subject,
