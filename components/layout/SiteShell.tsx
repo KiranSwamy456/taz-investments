@@ -11,12 +11,12 @@ export function SiteShell({
 }) {
   return (
     <>
-      <div className="min-h-screen scroll-pb-28 bg-background text-foreground overflow-x-hidden selection:bg-accent selection:text-accent-foreground md:scroll-pb-32">
+      <div className="min-h-screen scroll-pb-28 bg-background text-foreground overflow-x-clip selection:bg-accent selection:text-accent-foreground md:scroll-pb-32">
         {showHeader ? <Header /> : null}
         <main className="pb-24 md:pb-28">{children}</main>
         <Footer />
       </div>
-      {/* Outside overflow-x-hidden so expanded rings are not clipped */}
+      {/* Outside overflow-x-clip so expanded rings are not clipped */}
       <BottomNav />
     </>
   );
