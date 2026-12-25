@@ -2,66 +2,116 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { SPOTLIGHTS } from "@/components/sections/home-1/spotlights";
+
+export type StageItem = {
+  slug: string;
+  name: string;
+  tags: string[];
+  headline: string;
+  body: string;
+  image: string;
+  href?: string;
+  /** Short, big gold figures (preferred when available). */
+  metrics?: { value: string; label: string }[];
+  /** Longer label / value facts, shown when there are no short metrics. */
+  facts?: { label: string; value: string }[];
+};
+
+type SpotlightStageProps = {
+  items?: readonly StageItem[];
+  autoplay?: boolean;
+  eyebrow?: string;
+  title?: string;
+  subtitle?: string;
+  showPortfolioLink?: boolean;
+  /** Hide the built-in heading when a parent section already provides one. */
+  showHeader?: boolean;
+};
 
 const CYCLE_MS = 7000;
 const EASE = [0.22, 1, 0.36, 1] as const;
 const pad = (n: number) => String(n).padStart(2, "0");
 
-export function SpotlightStage() {
+export function SpotlightStage({
+  items = SPOTLIGHTS,
+  autoplay: autoplayProp = true,
+  eyebrow = "Portfolio spotlight",
+  title = "The companies we believed in.",
+  subtitle = "Backed early, backed with conviction, and backed with more than a cheque.",
+  showPortfolioLink = true,
+  showHeader = true,
+}: SpotlightStageProps) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const reduce = useReducedMotion();
-  const autoplay = !paused && !reduce;
-  const current = SPOTLIGHTS[active];
+  const autoplay = autoplayProp && !paused && !reduce;
+  const current = items[active];
+  const compact = items.length > 5;
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  const select = (i: number) => {
+    setActive(i);
+    // Long lists stack the panel below them on small screens; bring it into view.
+    if (compact && window.matchMedia("(max-width: 1023px)").matches) {
+      panelRef.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    }
+  };
 
   useEffect(() => {
     if (!autoplay) return;
-    const id = window.setTimeout(() => setActive((a) => (a + 1) % SPOTLIGHTS.length), CYCLE_MS);
+    const id = window.setTimeout(() => setActive((a) => (a + 1) % items.length), CYCLE_MS);
     return () => window.clearTimeout(id);
-  }, [active, autoplay]);
+  }, [active, autoplay, items.length]);
 
   return (
-    <section className="relative border-t border-border px-6 py-20 md:px-12 md:py-28">
+    <section
+      className={`relative px-6 md:px-12 ${
+        showHeader ? "border-t border-border py-20 md:py-28" : "pb-20 md:pb-28"
+      }`}
+    >
       <div className="mx-auto max-w-7xl">
+        {showHeader && (
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <span className="text-xs font-bold uppercase tracking-[0.3em] text-accent">Portfolio spotlight</span>
+            <span className="text-xs font-bold uppercase tracking-[0.3em] text-accent">{eyebrow}</span>
             <h2 className="mt-4 max-w-xl font-display text-3xl font-medium leading-tight text-white md:text-5xl">
-              The companies we believed in.
+              {title}
             </h2>
           </div>
           <div className="max-w-sm md:text-right">
-            <p className="text-base text-muted-foreground">
-              Backed early, backed with conviction, and backed with more than a cheque.
-            </p>
-            <Link
-              href="/portfolio"
-              className="mt-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-accent transition-opacity hover:opacity-80"
-            >
-              Full portfolio <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
+            <p className="text-base text-muted-foreground">{subtitle}</p>
+            {showPortfolioLink && (
+              <Link
+                href="/portfolio"
+                className="mt-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-accent transition-opacity hover:opacity-80"
+              >
+                Full portfolio <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            )}
           </div>
         </div>
 
+        )}
+
         <div
-          className="mt-12 grid gap-8 md:mt-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12"
+          className={`${showHeader ? "mt-12 md:mt-16" : ""} grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12`}
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
         >
           <ol className="flex flex-col">
-            {SPOTLIGHTS.map((item, i) => {
+            {items.map((item, i) => {
               const isActive = i === active;
               return (
                 <li key={item.slug} className="border-t border-border last:border-b">
                   <button
                     type="button"
-                    onClick={() => setActive(i)}
+                    onClick={() => select(i)}
                     aria-pressed={isActive}
-                    className="group relative block w-full py-6 text-left focus-visible:outline-none md:py-7"
+                    className={`group relative block w-full text-left focus-visible:outline-none ${compact ? "py-4 md:py-4" : "py-6 md:py-7"}`}
                   >
                     <div className="flex items-baseline gap-5">
                       <span
@@ -73,13 +123,15 @@ export function SpotlightStage() {
                       </span>
                       <div className="min-w-0 flex-1">
                         <span
-                          className={`block font-display text-3xl font-medium transition-colors duration-300 md:text-4xl ${
+                          className={`block font-display font-medium transition-colors duration-300 ${
+                            compact ? "text-xl md:text-2xl" : "text-3xl md:text-4xl"
+                          } ${
                             isActive ? "text-white" : "text-white/35 group-hover:text-white/70"
                           } group-focus-visible:underline`}
                         >
                           {item.name}
                         </span>
-                        <span className="mt-2 block text-[10px] font-bold uppercase tracking-widest text-muted-foreground md:text-xs">
+                        <span className="mt-1.5 block text-[10px] font-bold uppercase tracking-widest text-muted-foreground md:text-xs">
                           {item.tags.join(" · ")}
                         </span>
                       </div>
@@ -108,7 +160,7 @@ export function SpotlightStage() {
             })}
           </ol>
 
-          <div className="relative min-h-[34rem] overflow-hidden border border-border bg-card md:min-h-[36rem]">
+          <div ref={panelRef} className="relative min-h-[34rem] scroll-mt-24 overflow-hidden border border-border bg-card md:min-h-[36rem] lg:sticky lg:top-24 lg:self-start">
             <AnimatePresence initial={false}>
               <motion.div
                 key={current.slug}
@@ -158,24 +210,35 @@ export function SpotlightStage() {
                 <h3 className="mt-5 max-w-2xl font-display text-2xl font-medium leading-snug text-white md:text-4xl">
                   {current.headline}
                 </h3>
-                <p className="mt-4 hidden max-w-2xl text-base leading-relaxed text-white/70 md:block">
+                <p className="mt-4 hidden max-w-2xl text-base leading-relaxed text-white/70 md:line-clamp-4 md:block">
                   {current.body}
                 </p>
 
-                <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-white/15 pt-6">
-                  {current.metrics.map((m) => (
-                    <div key={m.label}>
-                      <dt className="sr-only">{m.label}</dt>
-                      <dd className="font-display text-2xl font-medium text-accent md:text-3xl">{m.value}</dd>
-                      <dd className="mt-1 text-[10px] font-bold uppercase leading-snug tracking-wider text-white/60 md:text-xs">
-                        {m.label}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
+                {current.metrics && current.metrics.length > 0 ? (
+                  <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-white/15 pt-6">
+                    {current.metrics.map((m) => (
+                      <div key={m.label}>
+                        <dt className="sr-only">{m.label}</dt>
+                        <dd className="font-display text-2xl font-medium text-accent md:text-3xl">{m.value}</dd>
+                        <dd className="mt-1 text-[10px] font-bold uppercase leading-snug tracking-wider text-white/60 md:text-xs">
+                          {m.label}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                ) : current.facts && current.facts.length > 0 ? (
+                  <dl className="mt-8 grid grid-cols-1 gap-4 border-t border-white/15 pt-6 sm:grid-cols-3">
+                    {current.facts.slice(0, 3).map((f) => (
+                      <div key={f.label}>
+                        <dt className="text-[10px] font-bold uppercase tracking-wider text-accent md:text-xs">{f.label}</dt>
+                        <dd className="mt-1 line-clamp-3 text-sm leading-snug text-white/85">{f.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                ) : null}
 
                 <Link
-                  href={`/portfolio/${current.slug}`}
+                  href={current.href ?? `/portfolio/${current.slug}`}
                   className="group mt-8 inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-white px-6 py-3 text-xs font-bold uppercase tracking-widest text-background transition-colors hover:bg-accent"
                 >
                   Read case study

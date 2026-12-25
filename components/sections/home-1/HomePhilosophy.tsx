@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { CriteriaFunnel } from "@/components/sections/home-1/CriteriaFunnel";
 import { StatsCounter } from "@/components/sections/home-1/StatsCounter";
 import { CriteriaOrbit } from "@/components/sections/home-1/CriteriaOrbit";
 import { softHoverShake } from "@/components/sections/home-1/shake";
@@ -42,8 +41,6 @@ export function HomePhilosophy() {
       </section>
 
       <CriteriaOrbit />
-
-      <CriteriaFunnel />
 
       <StatsCounter stats={STATS} />
     </>

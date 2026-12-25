@@ -15,7 +15,7 @@ import {
 } from "@/lib/portfolioData";
 import { cn } from "@/lib/utils";
 
-function FilterChip({
+export function FilterChip({
   active,
   onClick,
   children,
@@ -99,7 +99,7 @@ function GalleryCard({ company, index }: { company: PortfolioCompany; index: num
 }
 
 /** Full-width story blocks — different from gallery masonry cards */
-function SpotlightStory({ item, index }: { item: FeaturedSpotlight; index: number }) {
+export function SpotlightStory({ item, index }: { item: FeaturedSpotlight; index: number }) {
   const imageLeft = index % 2 === 0;
 
   return (

@@ -282,3 +282,37 @@ main section[data-hero] .text-muted-foreground {
     transform: translateY(26rem);
   }
 }
+
+@keyframes p2-shine {
+  from {
+    background-position: 0% center;
+  }
+  to {
+    background-position: 200% center;
+  }
+}
+
+@keyframes p2-marquee-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes p2-marquee-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="p2-marquee"],
+  [class*="p2-shine"] {
+    animation: none !important;
+  }
+}

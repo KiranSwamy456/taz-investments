@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { CriteriaGlyph } from "@/components/sections/home-1/CriteriaIcons";
+import { Banknote, Globe2, LayoutGrid, ListChecks, Sprout, Target, type LucideIcon } from "lucide-react";
+import type { CriteriaIconKey } from "@/components/sections/home-1/CriteriaIcons";
 import { CRITERIA } from "@/components/sections/home-1/criteria";
 
 const COUNT = CRITERIA.length;
@@ -10,6 +11,15 @@ const STEP = 360 / COUNT;
 const CYCLE_MS = 5000;
 const ORBIT_RADIUS = 40;
 const TICKS = Array.from({ length: 72 }, (_, i) => i);
+
+const ICON_MAP: Record<CriteriaIconKey, LucideIcon> = {
+  market: Globe2,
+  sector: LayoutGrid,
+  stage: Sprout,
+  ticket: Banknote,
+  criteria: Target,
+  ask: ListChecks,
+};
 
 const pad = (n: number) => String(n).padStart(2, "0");
 // Rounded so server and client render identical attribute strings.
@@ -22,6 +32,7 @@ export function CriteriaOrbit() {
   const reduceMotion = useReducedMotion();
   const active = ((position % COUNT) + COUNT) % COUNT;
   const current = CRITERIA[active];
+  const ActiveIcon = ICON_MAP[current.icon];
   const autoplay = !paused && !reduceMotion;
 
   useEffect(() => {
@@ -58,7 +69,7 @@ export function CriteriaOrbit() {
           How we choose where to put capital.
         </h2>
         <p className="mt-4 max-w-xl text-base text-muted-foreground md:text-lg">
-          Six lenses every opportunity passes through. Tap any point on the dial to explore.
+          Six lenses every opportunity passes through. Click any numbered circle on the dial to explore.
         </p>
 
         <div
@@ -68,7 +79,8 @@ export function CriteriaOrbit() {
           onFocus={() => setPaused(true)}
           onBlur={() => setPaused(false)}
         >
-          <div className="relative mx-auto aspect-square w-full max-w-[34rem]">
+          <div className="mx-auto w-full max-w-[34rem]">
+          <div className="relative aspect-square w-full">
             <svg viewBox="0 0 400 400" className="absolute inset-0 h-full w-full" fill="none" aria-hidden>
               <circle cx="200" cy="200" r="198" stroke="hsl(0 0% 100% / 0.08)" />
               {TICKS.map((i) => {
@@ -129,13 +141,21 @@ export function CriteriaOrbit() {
                         onClick={() => goTo(i)}
                         aria-pressed={isActive}
                         aria-label={item.label}
-                        className="group relative flex focus-visible:outline-none"
+                        className="group relative flex cursor-pointer focus-visible:outline-none"
                       >
+                        {!isActive && !reduceMotion && (
+                          <motion.span
+                            aria-hidden
+                            className="pointer-events-none absolute inset-0 rounded-full border border-accent"
+                            animate={{ scale: [1, 1.55], opacity: [0.55, 0] }}
+                            transition={{ duration: 2.2, delay: i * 0.35, repeat: Infinity, ease: "easeOut" }}
+                          />
+                        )}
                         <span
-                          className={`flex h-11 w-11 items-center justify-center rounded-full border text-xs font-bold tabular-nums transition-all duration-500 md:h-14 md:w-14 md:text-sm ${
+                          className={`relative flex h-11 w-11 items-center justify-center rounded-full border text-xs font-bold tabular-nums transition-all duration-500 md:h-14 md:w-14 md:text-sm ${
                             isActive
                               ? "scale-110 border-accent bg-accent text-accent-foreground shadow-[0_0_40px_hsl(43_60%_58%/0.45)]"
-                              : "border-border bg-background text-muted-foreground group-hover:border-accent/60 group-hover:text-white"
+                              : "border-accent/40 bg-background text-white group-hover:scale-110 group-hover:border-accent group-hover:text-accent"
                           } group-focus-visible:ring-2 group-focus-visible:ring-accent group-focus-visible:ring-offset-2 group-focus-visible:ring-offset-background`}
                         >
                           {pad(i + 1)}
@@ -155,25 +175,19 @@ export function CriteriaOrbit() {
             </motion.div>
 
             <div className="absolute inset-[27%] flex flex-col items-center justify-center rounded-full border border-accent/30 bg-card/90 text-center shadow-[inset_0_0_60px_hsl(43_60%_58%/0.08)]">
-              <span className="text-[9px] font-bold uppercase tracking-[0.3em] text-accent/80 md:text-[10px]">
+              <span className="font-display text-2xl font-semibold tracking-[0.35em] pl-[0.35em] text-white md:text-4xl">
                 TIDC
               </span>
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={active}
-                  className="flex flex-col items-center"
-                  initial={{ opacity: 0, scale: 0.85 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.85 }}
-                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  <CriteriaGlyph type={current.icon} className="mt-1 h-14 w-14 md:h-24 md:w-24" />
-                  <span className="mt-1 max-w-[9rem] text-[10px] font-bold uppercase tracking-widest text-white md:text-xs">
-                    {current.label}
-                  </span>
-                </motion.div>
-              </AnimatePresence>
             </div>
+          </div>
+
+          <p className="mt-6 flex items-center justify-center gap-2 text-[11px] font-bold uppercase tracking-widest text-muted-foreground">
+            <span aria-hidden className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
+            </span>
+            Click any circle to explore
+          </p>
           </div>
 
           <div aria-live="polite">
@@ -224,10 +238,20 @@ export function CriteriaOrbit() {
                 exit={{ opacity: 0, y: -12 }}
                 transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
               >
-                <span className="text-xs font-bold uppercase tracking-widest text-accent">{current.label}</span>
-                <h3 className="mt-3 font-display text-3xl font-medium leading-tight text-white md:text-5xl">
-                  {current.headline}
-                </h3>
+                <div className="flex items-start justify-between gap-4 md:gap-8">
+                  <div className="min-w-0">
+                    <span className="text-xs font-bold uppercase tracking-widest text-accent">{current.label}</span>
+                    <h3 className="mt-3 font-display text-3xl font-medium leading-tight text-white md:text-5xl">
+                      {current.headline}
+                    </h3>
+                  </div>
+                  <span
+                    aria-hidden
+                    className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-accent/30 bg-accent/[0.06] text-accent md:h-16 md:w-16"
+                  >
+                    <ActiveIcon className="h-6 w-6 md:h-7 md:w-7" strokeWidth={1.4} />
+                  </span>
+                </div>
                 <ul className="mt-8 flex flex-wrap gap-2.5">
                   {current.items.map((item, j) => (
                     <motion.li

@@ -1,39 +1,4 @@
-import Image from "next/image";
-import { ImageHoverBlock } from "@/components/ImageHoverBlock";
-import { investmentImages } from "@/lib/investmentMedia";
-
-const CRITERIA = [
-  {
-    label: "Market Focus",
-    body: "Mainly emerging markets — Saudi Arabia primary, broader MENA, Asia and Africa.",
-    image: investmentImages.thesisGeography,
-  },
-  {
-    label: "Sector Focus",
-    body: "IoT & Analytics · E-Commerce · Agriculture Technology · Retail & Fintech · Construction Tech · EdTech · CleanTech · Creative Economy · Deep Tech.",
-    image: investmentImages.thesisSectors,
-  },
-  {
-    label: "Stage of Venture",
-    body: "Very early stage to seed funding — this is where we do our best work.",
-    image: investmentImages.thesisFounders,
-  },
-  {
-    label: "Ticket Size",
-    body: "Up to one million USD · Depends on venture stage, team composition, and idea novelty · Mostly angel and seed rounds.",
-    image: investmentImages.thesisCheque,
-  },
-  {
-    label: "Investment Criteria",
-    body: "Innovative idea · Scalable and replicable across geographies · Great team capabilities.",
-    image: investmentImages.focusDeepTech,
-  },
-  {
-    label: "What We Ask For",
-    body: "Periodic reporting · Board positions · IP protection arrangements · Investor protections.",
-    image: investmentImages.team1,
-  },
-] as const;
+import { CriteriaFunnel } from "@/components/sections/home-1/CriteriaFunnel";
 
 const STATS = [
   { value: "14", label: "Portfolio companies" },
@@ -64,47 +29,7 @@ export function HomePhilosophy() {
         </div>
       </section>
 
-      <section data-scroll-tone className="border-t border-border px-6 pb-8 pt-16 md:px-12 md:pb-10 md:pt-24">
-        <div className="mx-auto max-w-7xl">
-          <span className="mb-4 block text-xs font-bold uppercase tracking-widest text-accent">
-            Investment Criteria
-          </span>
-          <h2 className="max-w-2xl font-display text-3xl font-medium text-white md:text-4xl">
-            How we choose where to put capital.
-          </h2>
-        </div>
-      </section>
-
-      <section data-scroll-tone className="px-6 pb-20 md:px-12 md:pb-28">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-          {CRITERIA.map((item, index) => (
-            <article
-              key={item.label}
-              className="group flex flex-col overflow-hidden border border-border bg-card transition-colors hover:border-accent/40"
-            >
-              <ImageHoverBlock
-                aspectClassName="aspect-[16/10]"
-                revealDelay={index * 0.05}
-                className="w-full"
-              >
-                <Image
-                  src={item.image}
-                  alt={item.label}
-                  fill
-                  className="object-cover grayscale"
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                />
-              </ImageHoverBlock>
-              <div className="flex flex-1 flex-col p-6 md:p-7">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-accent md:text-xs">
-                  {item.label}
-                </span>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground md:text-base">{item.body}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
+      <CriteriaFunnel />
 
       <section data-scroll-tone className="border-t border-border bg-card px-6 py-16 md:px-12 md:py-20">
         <div className="mx-auto max-w-7xl">
