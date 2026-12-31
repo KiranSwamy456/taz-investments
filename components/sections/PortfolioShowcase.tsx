@@ -28,9 +28,17 @@ const SECTOR_IMAGES: Record<string, string> = {
   AgriTech: investmentImages.e,
 };
 
+const SPOTLIGHTS = FEATURED_SPOTLIGHTS.map((item) => ({
+  ...item,
+  links: item.links.map((link) => ({
+    ...link,
+    href: link.href.replace(/^\/portfolio\//, "/portfolio-1/"),
+  })),
+}));
+
 export function PortfolioShowcase() {
   const [sector, setSector] = useState<string | "all">("all");
-  const [stage, setStage] = useState<string | "all">("all");
+  const [stage, setStage] = useState<string | "all">("Seed");
 
   const filtered = useMemo(
     () =>
@@ -46,6 +54,7 @@ export function PortfolioShowcase() {
     () =>
       filtered.map((c) => ({
         slug: c.id,
+        href: `/portfolio-1/${c.id}`,
         name: c.name,
         tags: [c.sector, c.stage, c.geo],
         headline: c.oneLiner,
@@ -126,6 +135,7 @@ export function PortfolioShowcase() {
           key={`${sector}|${stage}`}
           items={items}
           autoplay={false}
+          initialLimit={6}
           showHeader={false}
           showPortfolioLink={false}
         />
@@ -154,7 +164,7 @@ export function PortfolioShowcase() {
         </div>
       </section>
 
-      {FEATURED_SPOTLIGHTS.map((item, index) => (
+      {SPOTLIGHTS.map((item, index) => (
         <section key={item.id} data-scroll-tone>
           <SpotlightStory item={item} index={index} />
         </section>

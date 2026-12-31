@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { useEffect, useId, useRef, useState } from "react";
+import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { SPOTLIGHTS } from "@/components/sections/home-1/spotlights";
 
@@ -30,6 +30,8 @@ type SpotlightStageProps = {
   showPortfolioLink?: boolean;
   /** Hide the built-in heading when a parent section already provides one. */
   showHeader?: boolean;
+  /** Show only this many rows at first, with a toggle to reveal the rest. */
+  initialLimit?: number;
 };
 
 const CYCLE_MS = 7000;
@@ -44,6 +46,7 @@ export function SpotlightStage({
   subtitle = "Backed early, backed with conviction, and backed with more than a cheque.",
   showPortfolioLink = true,
   showHeader = true,
+  initialLimit,
 }: SpotlightStageProps) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -52,6 +55,27 @@ export function SpotlightStage({
   const current = items[active];
   const compact = items.length > 5;
   const panelRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLOListElement>(null);
+  const listId = useId();
+  const [expanded, setExpanded] = useState(false);
+  const limit = initialLimit ?? items.length;
+  // Hiding a single row behind a toggle saves no space.
+  const collapsible = items.length > limit + 1;
+  const visible = collapsible && !expanded ? items.slice(0, limit) : items;
+  const extra = collapsible ? items.slice(limit) : [];
+
+  const toggle = () => {
+    if (expanded && active >= limit) setActive(0);
+    setExpanded(!expanded);
+  };
+
+  // Scroll only once the rows have collapsed, so the layout shift can't cancel it.
+  const afterCollapse = () => {
+    const list = listRef.current;
+    if (!list) return;
+    const top = list.getBoundingClientRect().top;
+    if (top < 0) window.scrollTo({ top: window.scrollY + top - 96, behavior: reduce ? "auto" : "smooth" });
+  };
 
   const select = (i: number) => {
     setActive(i);
@@ -102,11 +126,24 @@ export function SpotlightStage({
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
         >
-          <ol className="flex flex-col">
-            {items.map((item, i) => {
+          <div className="flex min-w-0 flex-col">
+          <ol ref={listRef} id={listId} className="flex flex-col">
+            <AnimatePresence initial={false} onExitComplete={afterCollapse}>
+            {visible.map((item, i) => {
               const isActive = i === active;
               return (
-                <li key={item.slug} className="border-t border-border last:border-b">
+                <motion.li
+                  key={item.slug}
+                  className="overflow-hidden border-t border-border last:border-b"
+                  initial={{ height: 0, opacity: 0, x: -24 }}
+                  animate={{
+                    height: "auto",
+                    opacity: 1,
+                    x: 0,
+                    transition: { duration: reduce ? 0 : 0.55, delay: reduce ? 0 : Math.max(0, i - limit) * 0.06, ease: EASE },
+                  }}
+                  exit={{ height: 0, opacity: 0, transition: { duration: reduce ? 0 : 0.35, ease: EASE } }}
+                >
                   <button
                     type="button"
                     onClick={() => select(i)}
@@ -155,10 +192,72 @@ export function SpotlightStage({
                       )}
                     </span>
                   </button>
-                </li>
+                </motion.li>
               );
             })}
+            </AnimatePresence>
           </ol>
+
+          {collapsible && (
+            <button
+              type="button"
+              onClick={toggle}
+              aria-expanded={expanded}
+              aria-controls={listId}
+              className="group relative isolate mt-5 flex w-full items-center gap-4 overflow-hidden rounded-full border border-white/15 bg-white/[0.04] p-2 pr-2 text-left backdrop-blur-md transition-colors duration-500 hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              <span
+                aria-hidden
+                className="absolute inset-0 -z-10 origin-left scale-x-0 rounded-full bg-accent transition-transform duration-500 ease-out group-hover:scale-x-100"
+              />
+
+              {expanded ? (
+                <span className="flex h-11 shrink-0 items-center rounded-full border border-white/15 px-4 font-display text-sm tabular-nums text-accent transition-colors duration-500 group-hover:border-background/30 group-hover:text-background">
+                  {pad(items.length)}/{pad(items.length)}
+                </span>
+              ) : (
+                <span className="flex shrink-0 items-center" aria-hidden>
+                  {extra.slice(0, 3).map((item, i) => (
+                    <span
+                      key={item.slug}
+                      className={`relative h-11 w-11 overflow-hidden rounded-full border-2 border-background ${i > 0 ? "-ml-5 transition-[margin] duration-500 group-hover:-ml-3" : ""} ${i === 2 ? "hidden sm:block" : ""}`}
+                    >
+                      <Image src={item.image} alt="" fill sizes="44px" className="object-cover" />
+                    </span>
+                  ))}
+                  <span className="relative -ml-5 flex h-11 w-11 items-center justify-center rounded-full border-2 border-background bg-accent font-display text-sm font-semibold text-background transition-[margin] duration-500 group-hover:-ml-3">
+                    +{extra.length}
+                  </span>
+                </span>
+              )}
+
+              <span className="min-w-0 flex-1">
+                <span className="block font-display text-base font-medium text-white transition-colors duration-500 group-hover:text-background md:text-lg">
+                  {expanded ? "Show less" : "Show more"}
+                </span>
+                <span className="block truncate text-[10px] font-bold uppercase tracking-widest text-muted-foreground transition-colors duration-500 group-hover:text-background/70">
+                  {expanded ? "All companies shown" : `${extra.length} more companies`}
+                </span>
+              </span>
+
+              <span
+                aria-hidden
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-background transition-colors duration-500 group-hover:bg-background group-hover:text-accent"
+              >
+                <motion.span
+                  className="flex"
+                  animate={{ rotate: expanded ? 180 : 0, y: expanded || reduce ? 0 : [0, 3, 0] }}
+                  transition={{
+                    rotate: { duration: reduce ? 0 : 0.5, ease: EASE },
+                    y: expanded || reduce ? { duration: 0.2 } : { duration: 1.6, repeat: Infinity, ease: "easeInOut" },
+                  }}
+                >
+                  <ArrowDown className="h-4 w-4" />
+                </motion.span>
+              </span>
+            </button>
+          )}
+          </div>
 
           <div ref={panelRef} className="relative min-h-[34rem] scroll-mt-24 overflow-hidden border border-border bg-card md:min-h-[36rem] lg:sticky lg:top-24 lg:self-start">
             <AnimatePresence initial={false}>

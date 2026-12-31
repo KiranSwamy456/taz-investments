@@ -4,6 +4,7 @@ import { SiteShell } from "@/components/layout/SiteShell";
 import { P2Story } from "@/components/sections/portfolio-2/P2Story";
 import { CASE_STUDIES, getAllCaseStudySlugs, getCaseStudy } from "@/lib/caseStudiesData";
 import { PORTFOLIO_COMPANIES } from "@/lib/portfolioData";
+import { getCaseInsights } from "@/lib/caseStudyInsights";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -36,6 +37,7 @@ export default async function PortfolioStoryPage({ params }: PageProps) {
     <SiteShell>
       <P2Story
         study={study}
+        insights={getCaseInsights(study)}
         company={company}
         next={{
           slug: nextStudy.slug,

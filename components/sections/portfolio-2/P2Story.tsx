@@ -15,6 +15,8 @@ import {
 } from "framer-motion";
 import type { CaseStudy, CaseStudySection } from "@/lib/caseStudiesData";
 import type { PortfolioCompany } from "@/lib/portfolioData";
+import type { CaseInsights } from "@/lib/caseStudyInsights";
+import { P2Dashboard } from "@/components/sections/portfolio-2/P2Dashboard";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -29,7 +31,7 @@ function chapterLabel(title: string) {
 }
 
 function splitCopy(body: string) {
-  const sentences = body.match(/[^.!?]+[.!?]+(?:["')\]]+)?(?:\s|$)/g)?.map((s) => s.trim()) ?? [body];
+  const sentences = body.split(/(?<=[.!?]["')\]]?)\s+(?=[A-Z0-9"'(])/).map((s) => s.trim()).filter(Boolean);
   const [lead, ...rest] = sentences;
   const paragraphs: string[] = [];
   for (let i = 0; i < rest.length; i += 2) paragraphs.push(rest.slice(i, i + 2).join(" "));
@@ -66,7 +68,7 @@ function ScrollWords({ text, reduce, className }: { text: string; reduce: boolea
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.55"] });
   const words = text.split(" ");
   return (
-    <p ref={ref} className={className}>
+    <p ref={ref} className={`relative ${className}`}>
       {words.map((w, i) => (
         <Word key={`${w}-${i}`} word={w} index={i} count={words.length} progress={scrollYProgress} reduce={reduce} />
       ))}
@@ -76,7 +78,17 @@ function ScrollWords({ text, reduce, className }: { text: string; reduce: boolea
 
 /* -------------------------------------------------------------------- hero */
 
-function Hero({ study, company, reduce }: { study: CaseStudy; company?: PortfolioCompany; reduce: boolean }) {
+function Hero({
+  study,
+  company,
+  reduce,
+  basePath,
+}: {
+  study: CaseStudy;
+  company?: PortfolioCompany;
+  reduce: boolean;
+  basePath: string;
+}) {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const imageScale = useTransform(scrollYProgress, [0, 1], [1.05, 1.28]);
@@ -117,7 +129,7 @@ function Hero({ study, company, reduce }: { study: CaseStudy; company?: Portfoli
         className="absolute left-6 top-28 z-20 md:left-12 md:top-32"
       >
         <Link
-          href="/portfolio-2"
+          href={basePath}
           className="group inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-background/40 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.25em] text-white/80 backdrop-blur-md transition-colors hover:border-accent hover:text-white"
         >
           <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1" />
@@ -198,7 +210,7 @@ function Hero({ study, company, reduce }: { study: CaseStudy; company?: Portfoli
 
         {facts.length > 0 && (
           <motion.dl
-            className="mt-10 grid max-w-4xl gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 sm:grid-cols-3"
+            className="mt-10 grid max-w-4xl gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 sm:auto-cols-fr sm:grid-flow-col"
             initial={reduce ? false : { opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 1.1, ease: EASE }}
@@ -358,8 +370,8 @@ function Body({ study, reduce }: { study: CaseStudy; reduce: boolean }) {
   const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 28, mass: 0.4 });
 
   return (
-    <section className="relative px-6 py-24 md:px-12 md:py-36">
-      <div ref={railRef} className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[15rem_1fr] lg:gap-20">
+    <section className="relative px-6 py-24 md:px-12 md:py-32">
+      <div ref={railRef} className="relative mx-auto grid max-w-7xl gap-12 lg:grid-cols-[15rem_1fr] lg:gap-20">
         {/* sticky chapter rail */}
         <aside className="hidden lg:block">
           <nav aria-label="Story chapters" className="sticky top-36">
@@ -437,8 +449,8 @@ function Body({ study, reduce }: { study: CaseStudy; reduce: boolean }) {
 /* ----------------------------------------------------------- metrics/quote */
 
 function Highlights({ study, reduce }: { study: CaseStudy; reduce: boolean }) {
-  const metrics = study.metrics ?? [];
-  if (metrics.length === 0 && !study.quote) return null;
+  const metrics: NonNullable<CaseStudy["metrics"]> = [];
+  if (!study.quote) return null;
   return (
     <section className="relative overflow-hidden border-y border-white/10 px-6 py-24 md:px-12 md:py-32">
       <div
@@ -483,7 +495,17 @@ function Highlights({ study, reduce }: { study: CaseStudy; reduce: boolean }) {
 
 /* ------------------------------------------------------------- next + cta */
 
-function Outro({ study, next, reduce }: { study: CaseStudy; next: NextStory; reduce: boolean }) {
+function Outro({
+  study,
+  next,
+  reduce,
+  basePath,
+}: {
+  study: CaseStudy;
+  next: NextStory;
+  reduce: boolean;
+  basePath: string;
+}) {
   return (
     <>
       <section className="relative overflow-hidden px-6 py-28 text-center md:px-12 md:py-40">
@@ -535,7 +557,7 @@ function Outro({ study, next, reduce }: { study: CaseStudy; next: NextStory; red
       </section>
 
       <Link
-        href={`/portfolio-2/${next.slug}`}
+        href={`${basePath}/${next.slug}`}
         className="group relative block overflow-hidden border-t border-white/10 px-6 py-24 md:px-12 md:py-36"
       >
         <Image
@@ -566,12 +588,16 @@ function Outro({ study, next, reduce }: { study: CaseStudy; next: NextStory; red
 
 export function P2Story({
   study,
+  insights,
   company,
   next,
+  basePath = "/portfolio-2",
 }: {
   study: CaseStudy;
+  insights: CaseInsights;
   company?: PortfolioCompany;
   next: NextStory;
+  basePath?: string;
 }) {
   const reduce = useReducedMotion() ?? false;
   const { scrollYProgress } = useScroll();
@@ -584,10 +610,11 @@ export function P2Story({
         className="fixed inset-x-0 top-0 z-[70] h-[3px] origin-left bg-gradient-to-r from-accent via-white to-accent"
         style={{ scaleX: progress }}
       />
-      <Hero study={study} company={company} reduce={reduce} />
+      <Hero study={study} company={company} reduce={reduce} basePath={basePath} />
+      <P2Dashboard study={study} data={insights} reduce={reduce} />
       <Body study={study} reduce={reduce} />
       <Highlights study={study} reduce={reduce} />
-      <Outro study={study} next={next} reduce={reduce} />
+      <Outro study={study} next={next} reduce={reduce} basePath={basePath} />
     </>
   );
 }

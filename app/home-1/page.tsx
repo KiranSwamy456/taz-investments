@@ -7,7 +7,7 @@ import { ContactCTA } from "@/components/sections/home-1/ContactCTA";
 
 export default function Home1() {
   return (
-    <SiteShell showHeader={false}>
+    <SiteShell>
       <Hero />
       <ClientLogos />
       <HomePhilosophy />

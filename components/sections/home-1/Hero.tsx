@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { BrandLogo } from "@/components/brand/BrandLogo";
 import { hoverShake, softHoverShake } from "@/components/sections/home-1/shake";
 
 const REVEAL_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -144,16 +143,6 @@ export function Hero() {
       data-hero
       className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden px-6 pb-20 pt-24 md:px-12 md:pb-24 md:pt-28"
     >
-      <motion.div
-        className="absolute left-6 top-8 z-20 md:left-12 md:top-10"
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, delay: 0.35, ease: REVEAL_EASE }}
-        whileHover={softHoverShake}
-      >
-        <BrandLogo size="md" />
-      </motion.div>
-
       <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center gap-6 md:flex-row md:items-center md:gap-6 lg:gap-8">
         {/* Copy */}
         <div className="order-2 w-full min-w-0 flex-1 md:order-1">
